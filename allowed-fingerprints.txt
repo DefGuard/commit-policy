@@ -1,0 +1,3 @@
+# Fingerprints of GPG keys generated on a YubiKey, one per line.
+# 40 characters, uppercase, no spaces.
+# Do not include names, usernames, email addresses, or serial numbers.
