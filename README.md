@@ -4,14 +4,15 @@ This repository contains the allowlist of GPG keys that organization members may
 
 ## How it works
 
-A GitHub Actions workflow in each protected repository reads `allowed-fingerprints.txt` and checks the commits in every pull request.
+The [`verify-commit-signatures.yml`](.github/workflows/verify-commit-signatures.yml) workflow in this repository reads `allowed-fingerprints.txt` and checks the commits in every pull request. An organization ruleset applies it to all public repositories, so do not copy the workflow to them.
 
 | Pull request from | Requirement |
 |---|---|
-| Organization member | Every commit must be signed with a key from the allowlist |
+| Organization member, or anyone with write access | Every commit must be signed with a key from the allowlist |
 | External contributor | Commit signatures are not required |
+| Bot, such as Dependabot or Renovate | Same as for members. GitHub signs bot commits with its own key, so the check fails until an enrolled person re-signs them |
 
-A commit that claims to come from a maintainer must always be signed with an allowlisted key, even in an external pull request.
+A commit that claims to come from someone with write access must always be signed with an allowlisted key, even in an external pull request.
 
 GitHub must also show the signature as **Verified**. Commits made in the GitHub web editor are signed by GitHub, not by a YubiKey, so they do not meet the requirement for members.
 
@@ -47,7 +48,7 @@ This repository is public. Do not add names, usernames, email addresses, serial 
    ykman openpgp certificates export att att.pem
    ```
 
-6. Open a pull request that adds the fingerprint to `allowed-fingerprints.txt`.
+6. Ask someone whose key is already on the allowlist to open a pull request that adds the fingerprint to `allowed-fingerprints.txt`. Your own commits fail the check until your key is on the list.
 
 Register your backup YubiKey as well. It has its own key and its own fingerprint.
 
